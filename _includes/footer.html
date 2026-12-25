@@ -11,7 +11,7 @@
 
 			{% if site.data.settings.hero.show_footer_link %}
 			<div class="link">
-				<a href="{{ site.data.settings.hero.button_link }}?utm_source=vyral"
+				<a href="{{ site.data.settings.hero.button_link }}"
 					aria-label="{{ site.data.settings.hero.button_text }}" target="_blank">
 					<p>{{ site.data.settings.hero.button_text }}</p>
 				</a>
@@ -21,7 +21,7 @@
 			{% for item in site.data.settings.sidebar_CTAs %}
 			{% if item.show_footer_link %}
 			<div class="link">
-				<a href="{{ site.baseurl }}{{ item.url}}?utm_source=vyral" aria-label="{{ item.title }}" target="_blank">
+				<a href="{{ site.baseurl }}{{ item.url}}" aria-label="{{ item.title }}" target="_blank">
 					<p>{{ item.title}}</p>
 				</a>
 			</div>
@@ -35,24 +35,30 @@
 					{% assign target = "_self" %}
 				{% endif %}
 			<div class="link">
-				<a href="{{ site.baseurl }}{{ site.data.settings.about_me.button.link }}?utm_source=vyral" aria-label="{{ site.data.settings.about_me.button.text }}" target="{{ target }}">{{ site.data.settings.about_me.button.text }}</a>
+				<a href="{{ site.baseurl }}{{ site.data.settings.about_me.button.link }}" aria-label="{{ site.data.settings.about_me.button.text }}" target="{{ target }}">{{ site.data.settings.about_me.button.text }}</a>
+			</div>
+			{% endif %}
+
+			{% if site.data.faqs.show_footer_link %}
+			<div class="link">
+				<a href="{{ site.baseurl }}/faq" aria-label="Frequently Asked Questions">FAQ</a>
 			</div>
 			{% endif %}
 
 			{% for item in site.data.settings.CTAS %}
 			{% if item.show_footer_link %}
 			<div class="link">
-				<a href="{{ site.baseurl }}{{ item.url}}?utm_source=vyral" aria-label="{{ item.title }}" target="_blank">
+				<a href="{{ site.baseurl }}{{ item.url}}" aria-label="{{ item.title }}" target="_blank">
 					<p>{{ item.title}}</p>
 				</a>
 			</div>
 			{% endif %}
 			{% endfor %}
 
-			{% for page in site.custom_pages %}
+			{% for page in site.pages | sort: 'optional_custom_pages_footer_order' %}
 			{% if page.has_footer_link == true %}
 			<div class="link">
-				<a href="{{ site.baseurl }}{{ page.url }}?utm_source=vyral" aria-label="{{ page.title }}" target="_blank">
+				<a href="{{ site.baseurl }}{{ page.url }}" aria-label="{{ page.title }}" target="_blank">
 					<p>{{ page.title }}</p>
 				</a>
 			</div>
@@ -73,14 +79,17 @@
 		</div>
 
 		<div class="contact-container">
-			<h4><strong>Want to talk to a person?</strong> Call us now at <a
-					href="tel:1-{{ site.data.settings.client.phone }}" aria-label="Phone">{{
-					site.data.settings.client.phone }}</a> for a
-				free, <span style="white-space: nowrap">no-obligation</span> consultation.</h4>
+			<p class="contact-lead">
+				<strong>Want to talk to a person?</strong> Call us now at 
+					<a href="tel:{{ site.data.settings.client.phone_e164 }}" aria-label="Phone">
+						{{ site.data.settings.client.phone_display }}
+					</a> 
+					for a free, <span style="white-space: nowrap">no-obligation</span> consultation.
+			</p>
 			<p>
 				<b>{{ site.data.settings.client.brand }}</b> |
 
-				{% if site.data.settings.client.brokerage != null %}
+				{% if site.data.settings.client.brokerage and site.data.settings.client.brokerage != "" %}
 					{{ site.data.settings.client.brokerage }} |
 				{% endif %}
 
@@ -110,12 +119,12 @@
 		</div>
 
 		<div class="logo">
-			<img src="{{ site.baseurl }}{{ site.data.settings.images.footer_logo_path }}" alt="Company logo" />
+			<img src="{{ site.baseurl }}{{ site.data.settings.images.footer_logo_path }}" alt="Company logo" loading="lazy" />
 		</div>
 
 		{% if site.data.settings.podcast.apple_podcast_link != null %}
 			<div class="podcasts">
-				<a href="{{ site.data.settings.podcast.apple_podcast_link }}" target="_blank"><img src="/uploads/podcast.webp" alt="Apple Podcasts" width="100"/></a>
+				<a href="{{ site.data.settings.podcast.apple_podcast_link }}" target="_blank"><img src="/uploads/podcast.webp" alt="Apple Podcasts" width="100" loading="lazy"/></a>
 			</div>
 		{% endif %}
 
@@ -126,8 +135,8 @@
 				<div class="icons">
 					{% for social in site.data.settings.footer.socials %}
 					{% if social.url %}
-					<a href="{{ social.url }}?utm_source=vyral" aria-label="Link to {{ social.url }}" target="_blank">
-						<img src="{{ site.baseurl }}{{ social.icon }}" alt="" width="35" height="35" loading="lazy" />
+					<a href="{{ social.url }}" aria-label="Link to {{ social.url }}" target="_blank">
+						<img src="{{ site.baseurl }}{{ social.icon }}" alt="Link to {{ social.url }}" width="35" height="35" loading="lazy" />
 					</a>
 					{% endif %}
 					{% endfor %}
@@ -178,7 +187,6 @@
 	</div>
 </footer>
 
-<script src="https://kit.fontawesome.com/f26bb5781d.js" crossorigin="anonymous"></script>
 <script>
 	function toggleNav() {
 		const sideNav = document.getElementById("mySidenav");

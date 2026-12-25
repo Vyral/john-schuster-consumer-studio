@@ -1,5 +1,7 @@
 ---
 layout: default
+pagination:
+  enabled: true
 ---
 <!-- blog feed -->
 {% for post in paginator.posts %}
@@ -14,20 +16,7 @@ layout: default
 				<div class="post-excerpts">
 
 					<a href="{{ site.baseurl }}{{post.url}}" aria-label="{{ post.title }}">
-						{% if post.use_youtube_image == true %}
-						<img src="https://img.youtube.com/vi/{{post.youtube_code | remove: 'https://youtu.be/' | remove: 'https://www.youtube.com/watch?v='}}/maxresdefault.jpg"
-							alt="{{post.title}}" class="post-image" />
-						{% else %}
-
-						{% if post.youtube_alternate_image != null %}
-						<img src="{{ site.baseurl }}{{ post.youtube_alternate_image }}" alt="{{post.title}}"
-							class="post-image" />
-						{% else %}
-						<img src="{{ site.baseurl}}{{ site.data.settings.images.post_cover }}" alt="{{post.title}}"
-							class="post-image" />
-						{% endif %}
-
-						{% endif %}
+						{% include post-thumb.html post=post %}
 					</a>
 
 				</div>
@@ -35,9 +24,9 @@ layout: default
 			<div class="col-lg-6">
 				{{ post.excerpt | strip_html | prepend: "<p class='excerpt'>" | append: "</p>" | truncate: 220 }}
 				{% if post.youtube_code != null %}
-					<p class="readlink"><a href="{{ site.baseurl }}{{post.url}}?utm_source=vyral" aria-label="Watch More">Watch More</a></p>
+					<p class="readlink"><a href="{{ site.baseurl }}{{post.url}}" aria-label="Watch More">Watch More</a></p>
 				{% else %}
-					<p class="readlink"><a href="{{ site.baseurl }}{{post.url}}?utm_source=vyral" aria-label="Read More">Read More</a></p>
+					<p class="readlink"><a href="{{ site.baseurl }}{{post.url}}" aria-label="Read More">Read More</a></p>
 				{% endif %}
 			</div>
 		</li>

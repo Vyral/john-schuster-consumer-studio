@@ -1,5 +1,6 @@
 <!-- Adopted from @shadowens brilliant solution: https://github.com/Shadowen/jekyll-paginator-links -->
-<!-- Paginator Links -->
+<!-- Paginator Links (jekyll-paginate-v2: page links follow pagination.permalink in _config.yml) -->
+{% assign page_link = site.pagination.permalink | default: '/page:num/' %}
 <div class="paginator-links">
   {% if include.maxPages %}
     {% assign maxPages = include.maxPages %}
@@ -42,7 +43,7 @@
   {% if paginator.total_pages > 5 %}
     <!-- First page -->
     {% if paginator.previous_page %}
-      <a href="/" class="first-page"></a>
+      <a href="{{ site.baseurl }}/" class="first-page"></a>
     {% else %}
       <span class="first-page"></span>
     {% endif %}
@@ -81,7 +82,7 @@
   	{% elsif num == 1 %}
   	  <a class="number" href="{{ site.baseurl }}/">{{ num }}</a>
   	{% else %}
-  	  <a class="number" href="{{ site.baseurl }}/page{{ num }}">{{ num }}</a>
+  	  <a class="number" href="{{ site.baseurl }}{{ page_link | replace: ':num', num }}">{{ num }}</a>
   	{% endif %}
     {% unless forloop.last %}
       <span class="seperator"></span>
@@ -112,7 +113,7 @@
 {% if paginator.total_pages > 5 %}
   <!-- Last page-->
   {% if paginator.next_page %}
-    <a href="/page{{ paginator.total_pages }}" class="last-page" target="_self" ></a>
+    <a href="{{ site.baseurl }}{{ page_link | replace: ':num', paginator.total_pages }}" class="last-page" target="_self" ></a>
   {% else %}
     <span class="last-page"></span>
   {% endif %}

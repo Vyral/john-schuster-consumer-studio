@@ -30,6 +30,26 @@ client:
   phone: (952) 222-9000
   email: john@johnschustergroup.com
   url: www.johnschustergroup.com
+  job_title: Broker and Owner
+  stats_as_of:
+  featured_talk:
+    title:
+    url:
+  latitude: null
+  longitude: null
+  phone_display: '(952) 222-9000'
+  phone_e164: '+19522229000'
+  socials:
+    facebook: https://www.facebook.com/
+    instagram: https://www.instagram.com/
+    instagram_business:
+    youtube: https://www.youtube.com/
+    linkedin: https://www.linkedin.com/
+    linkedin_personal:
+    tiktok:
+    x: https://x.com/
+    google_my_business:
+    zillow: https://www.zillow.com/
 CTAS:
   - title: YouTube Channel
     url: https://www.youtube.com/channel/UCvuxZ5FzTydydoaXJVswlbg
@@ -212,6 +232,11 @@ blog:
         markdown: >-
           **Call to Action #3** is where you can explain what someone will get
           when they click the call to action button.
+  learn_more_box:
+    enabled: true
+    headline:
+    markdown:
+    show_faq_link: true
 about_me:
   enabled: true
   text_color: '#000000'
@@ -247,6 +272,15 @@ about_me:
     align: center
   show_sidenav_link: false
   show_footer_link: false
+  plain_text_for_LLM: >-
+    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+    Lorem Ipsum has been the industry's standard dummy text ever since the
+    1500s, when an unknown printer took a galley of type and scrambled it to
+    make a type specimen book. It has survived not only five centuries, but also
+    the leap into electronic typesetting, remaining essentially unchanged. It
+    was popularised in the 1960s with the release of Letraset sheets containing
+    Lorem Ipsum passages, and more recently with desktop publishing software
+    like Aldus PageMaker including versions of Lorem Ipsum.
 about:
   enabled: true
   text_align: left
@@ -260,6 +294,7 @@ about:
   video:
     enabled: true
     youtube_code: J8cLpvSXnK0
+    path: ''
   image:
     enabled: true
     path: /img/placeholder-video.jpg
@@ -355,6 +390,7 @@ testimonials:
         path: /uploads/testimonial-3.mp4
       image: /uploads/john-schuster-testimonials3-img.webp
       link: '#'
+  photo_style: classic
 photo_wall:
   enabled: true
   gap_size: 11
@@ -399,6 +435,8 @@ images:
   desktop-sidenav-logo-width: 300
   mobile-sidenav-logo-width: 250
   footer-logo-width: 300
+  navbar-logo-spacing: tight
+  navbar-logo-spacing-custom: 5
 site_colors:
   brand_color: '#0c0c0c'
   theme_color: '#999999'
@@ -418,6 +456,9 @@ fonts:
   body_CSS: 'font-family: ''Roboto'', sans-serif;'
   header_CSS: 'font-family: ''Roboto'', sans-serif;'
   blog_CSS: 'font-family: ''Gelasio'', serif'
+  header_font: Roboto
+  body_font: Roboto
+  blog_font: Gelasio
 header_shadow:
   h_shadow: 0px
   w_shadow: 2px
@@ -520,6 +561,18 @@ podcast:
     image:
     first_name: John
     last_name: Schuster
+typography:
+  hero:
+    headline:
+      font_size: 4.8
+      line_height: 1.3
+      font_weight: 500
+      letter_spacing: 0
+    subheadline:
+      font_size: 2.4
+      line_height: 1.5
+      font_weight: 400
+      letter_spacing: 0
 _inputs:
   client.license_number:
     type: text
@@ -682,3 +735,190 @@ _inputs:
     comment: This will only appear if sync is disabled.
   blog.CTA_content_box.items:
     comment: These will only appear if sync is disabled.
+  font_choices:
+    - Roboto
+    - Gelasio
+    - Playfair Display
+    - Open Sans
+    - Merriweather
+    - Lato
+    - Inter
+    - Montserrat
+    - Poppins
+  images.navbar-logo-spacing:
+    type: select
+    options:
+      values:
+        - tight
+        - loose
+        - very loose
+        - custom
+    comment: Choose the spacing level for navbar (tight is default)
+  images.navbar-logo-spacing-custom:
+    type: number
+    comment: >-
+      Custom spacing (0.0 - 5.0) value in 'rem' units. NOTE: Navbar logo spacing
+      must be set to 'custom'
+    options:
+      step: 0.1
+      min: 0
+      max: 5
+  client.brokerage:
+    type: text
+    comment: >-
+      The brokerage the client works under, e.g. "Royal LePage". Shown in the
+      footer after the company name. Leave empty to hide it.
+  client.phone_display:
+    type: text
+    comment: (925) 555-1234
+  client.phone_e164:
+    type: text
+    comment: '+19255551234'
+  client.stats_as_of:
+    type: date
+    label: Figures as of
+    comment: >-
+      The date the sales, reviews and team-size figures were last checked.
+      Shown as "as of Month Year" wherever [AS OF] appears on the About page
+      and FAQ. Update it by hand each time you refresh the numbers; leave it
+      empty to hide the stamps.
+  client.job_title:
+    comment: >-
+      The client's role, e.g. "Broker and Owner". Used in the hidden profile
+      search engines and AI tools read.
+  client.featured_talk:
+    comment: Optional. A talk or keynote video (e.g. a TEDx talk) to list on the client's profile.
+  client.socials.instagram:
+    comment: The client's own (personal) Instagram. Put the company account in instagram_business.
+  client.socials.instagram_business:
+    comment: Optional. The company's Instagram, if separate from the client's own.
+  client.socials.linkedin:
+    comment: The company LinkedIn page. Put the client's own profile in linkedin_personal.
+  client.socials.linkedin_personal:
+    comment: Optional. The client's own LinkedIn profile (linkedin.com/in/...).
+  client.latitude:
+    comment: Office map position, e.g. 35.7698 (north of the equator is positive).
+  client.longitude:
+    comment: >-
+      Office map position. Everywhere in the U.S. this is NEGATIVE, e.g.
+      -78.7816. Without the minus sign the pin lands in Asia.
+  testimonials.photo_style:
+    comment: >-
+      How the testimonial photos look: classic (wide, white frame), circle (round with a brand-color ring),
+      offset (square with a brand-color block behind it), corners (square with brand-color corner trims),
+      arch (tall with a rounded top). Videos keep their own frame.
+    type: select
+    options:
+      values:
+        - classic
+        - circle
+        - offset
+        - corners
+        - arch
+  about_me.plain_text_for_LLM:
+    type: textarea
+    options:
+      rows: 4
+  blog.learn_more_box:
+    label: Learn more box (end of every post)
+    comment: >-
+      A short box after Watch More on every post that links to the About and
+      FAQ pages, so readers and AI tools connect each post back to the client.
+  blog.learn_more_box.enabled:
+    type: switch
+    label: Show the Learn more box
+  blog.learn_more_box.headline:
+    type: text
+    comment: Optional. Leave blank for "Learn more about [client name]".
+  blog.learn_more_box.markdown:
+    type: markdown
+    label: Custom text
+    comment: >-
+      Optional. Leave blank to use the default sentence, which names the client,
+      brand and market and links to the About and FAQ pages.
+  blog.learn_more_box.show_faq_link:
+    type: switch
+    label: Include the FAQ link
+    comment: Only used with the default sentence, and only when the FAQ section is on.
+  blog.author.name_link:
+    label: Author name link
+    comment: >-
+      Where the author's name on each post links to. Keep /about so readers and
+      AI tools connect every post to the About page.
+  fonts.header_font:
+    type: select
+    options:
+      values:
+        - Roboto
+        - Gelasio
+        - Playfair Display
+        - Open Sans
+        - Merriweather
+        - Lato
+        - Inter
+        - Montserrat
+        - Poppins
+  fonts.body_font:
+    type: select
+    options:
+      values:
+        - Roboto
+        - Gelasio
+        - Playfair Display
+        - Open Sans
+        - Merriweather
+        - Lato
+        - Inter
+        - Montserrat
+        - Poppins
+  fonts.blog_font:
+    type: select
+    options:
+      values:
+        - Roboto
+        - Gelasio
+        - Playfair Display
+        - Open Sans
+        - Merriweather
+        - Lato
+        - Inter
+        - Montserrat
+        - Poppins
+  typography.hero:
+    label: Hero
+    type: object
+    comment: >-
+      These settings only affect the desktop version of the hero headline and
+      subheadline.
+  typography.hero.headline.font_size:
+    label: Hero Headline Font Size
+    type: number
+    comment: 'Default: 4.8rem'
+  typography.hero.headline.line_height:
+    label: Hero Headline Line Height
+    type: number
+    comment: 'Default: 1.3'
+  typography.hero.headline.font_weight:
+    label: Hero Headline Font Weight
+    type: number
+    comment: 'Default: 500'
+  typography.hero.headline.letter_spacing:
+    label: Hero Headline Letter Spacing
+    type: number
+    comment: 'Default: 0'
+  typography.hero.subheadline.font_size:
+    label: Hero Subheadline Font Size
+    type: number
+    comment: 'Default: 2.4rem'
+  typography.hero.subheadline.line_height:
+    label: Hero Subheadline Line Height
+    type: number
+    comment: 'Default: 1.5'
+  typography.hero.subheadline.font_weight:
+    label: Hero Subheadline Font Weight
+    type: number
+    comment: 'Default: 400'
+  typography.hero.subheadline.letter_spacing:
+    label: Hero Subheadline Letter Spacing
+    type: number
+    comment: 'Default: 0'

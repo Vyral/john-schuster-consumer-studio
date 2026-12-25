@@ -12,26 +12,27 @@
 				{% include navigation.html %}
 			</div>
 		</div>
-		<div class="row">
-			<div class="col-lg-7 col-lg-offset-1 col-md-8 col-sm-12 px-15px pt-15px">
-				{{ content }}
-			</div>
-
-			<div class="device-only mt-25px">
-				{% include pagination.html %}
-			</div>
-
-			<!-- Sidebar Content -->
-			<div class="col-lg-3 col-md-4 col-sm-12 px-15px sidebar">
-				<div class="sidebar-container">
-					{% include socials.html %}
-					{% include cta-sidebar.html %}
-					{% include ads-sidebar.html %}
-					{% include blog-featured-sidebar.html %}
+		<main>
+			<div class="row">
+				<div class="col-lg-7 col-lg-offset-1 col-md-8 col-sm-12 px-15px pt-15px">
+					{{ content }}
 				</div>
-			</div>
-		</div>
 
+				<div class="device-only mt-25px">
+					{% include pagination.html %}
+				</div>
+
+				<!-- Sidebar Content -->
+				<aside class="col-lg-3 col-md-4 col-sm-12 px-15px sidebar">
+					<div class="sidebar-container">
+						{% include socials.html %}
+						{% include cta-sidebar.html %}
+						{% include ads-sidebar.html %}
+						{% include blog-featured-sidebar.html %}
+					</div>
+				</aside>
+			</div>
+		</main>
 	</div>
 
 	<div class="desktop-only pt-15px pb-30px">
@@ -41,6 +42,7 @@
 	{% include about.html %}
 	{% include benefits.html %}
 	{% include about-me.html %}
+	{% include faqs.html is_preview_mode = true %}
 	{% include testimonials.html %}
 	{% include top-button.html %}
 	{% include bottom-navigation.html %}

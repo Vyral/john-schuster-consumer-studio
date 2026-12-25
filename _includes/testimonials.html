@@ -1,6 +1,7 @@
 {% if site.data.settings.testimonials.enabled %}
 
-<div class="testimonials-container-new">
+{% assign photo_style = site.data.settings.testimonials.photo_style | default: 'classic' %}
+<div class="testimonials-container-new photo-style-{{ photo_style }}">
 	<div class="testimonials-header">
 		<h2>{{ site.data.settings.testimonials.header_text }}</h2>
 	</div>
@@ -38,7 +39,7 @@
 					{% else %}
 					<div class="image-container">
 						<a href="{{ item.link }}" aria-label="Client testimonial link">
-							<img src="{{ site.baseurl }}{{ item.image }}" alt="" />
+							<img src="{{ site.baseurl }}{{ item.image }}" alt="Client testimonial link" loading="lazy" />
 						</a>
 					</div>
 					{% endif %}

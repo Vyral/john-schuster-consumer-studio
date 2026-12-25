@@ -11,13 +11,7 @@
 				<div class="image">
 					<a href="{{ site.baseurl }}{{post.url}}">
 
-						{% if post.use_youtube_image == true %}
-						<img src="https://img.youtube.com/vi/{{post.youtube_code | remove: 'https://youtu.be/' | remove: 'https://www.youtube.com/watch?v='}}/maxresdefault.jpg"
-							alt="{{post.title}}" class="post-image" />
-						{% else %}
-						<img src="{{ site.baseurl }}{{ post.youtube_alternate_image }}" alt="{{post.title}}"
-							class="post-image" />
-						{% endif %}
+						{% include post-thumb.html post=post %}
 
 					</a>
 				</div>

@@ -11,9 +11,9 @@ li
 	font-size: 18px
 
 //fonts
-$bodyfont: {{ site.data.settings.fonts.body_CSS | remove: 'font-family: ' | remove: ';' }}
-$headerfont: {{ site.data.settings.fonts.header_CSS | remove: 'font-family: ' | remove: ';' }}
-$blogfont: {{ site.data.settings.fonts.blog_CSS | remove: 'font-family: ' | remove: ';' }}
+$bodyfont: "{{ site.data.settings.fonts.body_font }}", sans-serif
+$headerfont: "{{ site.data.settings.fonts.header_font }}", sans-serif
+$blogfont: "{{ site.data.settings.fonts.blog_font }}", serif
 
 //colors
 // If this is a really light color, you're going to have to mess around with some other settings.
@@ -27,6 +27,17 @@ $theme-body-text: {{site.data.settings.site_colors.main_body_text_color}}
 $theme-body-color: {{site.data.settings.site_colors.main_body_color}}
 $hero-header-color: {{site.data.settings.hero.header_color}}
 $hero-subheader-color: {{site.data.settings.hero.subheader_color}}
+
+// hero typography variables
+$hero-headline-font-size: {{site.data.settings.typography.hero.headline.font_size}}rem
+$hero-headline-font-weight: {{site.data.settings.typography.hero.headline.font_weight}}
+$hero-headline-line-height: {{site.data.settings.typography.hero.headline.line_height}}
+$hero-headline-letter-spacing: {{site.data.settings.typography.hero.headline.letter_spacing}}px
+
+$hero-subheadline-font-size: {{site.data.settings.typography.hero.subheadline.font_size}}rem
+$hero-subheadline-font-weight: {{site.data.settings.typography.hero.subheadline.font_weight}}
+$hero-subheadline-line-height: {{site.data.settings.typography.hero.subheadline.line_height}}
+$hero-subheadline-letter-spacing: {{site.data.settings.typography.hero.subheadline.letter_spacing}}px
 
 $nav-font-color: {{ site.data.settings.site_colors.nav_font_color }}
 $nav-font-color-dark: darken($nav-font-color, 10%)
@@ -172,13 +183,19 @@ $icon-fill: $light-text
 @import "about_me"
 @import "footer"
 @import "testimonials"
+@import "faqs"
+@import "faqs-post"
 @import "forms"
 @import "buttons"
 @import "benefits"
 @import "more-posts"
+@import "learn-more-author"
+@import "post-dates"
 @import "youtube"
 @import "policy"
 @import "video-lightbox"
 @import "custom-page"
+@import "bio"
+@import "last-reviewed"
 @import "hero-tabs"
 @import "photo-wall"

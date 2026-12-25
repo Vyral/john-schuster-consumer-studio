@@ -129,3 +129,104 @@
 	.testimonials-container-new
 		.image-container
 			width: 100%
+			margin-bottom: 2rem
+
+// ---- Testimonial photo styles (Settings → testimonials → photo_style) ------------------------------------
+// classic = the frame above. The photo sits in .image-container > a > img; the trims are drawn on the link.
+.testimonials-container-new
+	.image-container
+		display: flex
+		justify-content: center
+		align-items: center
+
+		a
+			display: block
+			position: relative
+			width: 100%
+
+	&.photo-style-circle
+		.image-container
+			a
+				width: 70%
+				max-width: 32rem
+
+			img
+				aspect-ratio: 1 / 1
+				border-radius: 50%
+				border: 0.6rem solid white
+				box-shadow: 0 0 0 0.4rem $brand, rgba(0, 0, 0, 0.18) 0 0.8rem 2rem
+
+	&.photo-style-offset
+		.image-container
+			a
+				width: 80%
+				max-width: 40rem
+				margin: 0 1.6rem 1.6rem 0
+
+				&::before
+					content: ""
+					position: absolute
+					top: 1.6rem
+					left: 1.6rem
+					right: -1.6rem
+					bottom: -1.6rem
+					background: $brand
+
+			img
+				position: relative
+				aspect-ratio: 1 / 1
+				border: 0
+				box-shadow: none
+
+	&.photo-style-corners
+		.image-container
+			a
+				width: 80%
+				max-width: 40rem
+				padding: 1.2rem
+
+				&::before, &::after
+					content: ""
+					position: absolute
+					width: 32%
+					height: 32%
+					border: 0.4rem solid $brand
+
+				&::before
+					top: 0
+					left: 0
+					border-right: 0
+					border-bottom: 0
+
+				&::after
+					right: 0
+					bottom: 0
+					border-left: 0
+					border-top: 0
+
+			img
+				aspect-ratio: 1 / 1
+				border: 0
+				box-shadow: rgba(0, 0, 0, 0.16) 0 0.4rem 1.2rem
+
+	&.photo-style-arch
+		.image-container
+			a
+				width: 70%
+				max-width: 34rem
+
+			img
+				aspect-ratio: 4 / 5
+				border-radius: 50rem 50rem 0.4rem 0.4rem
+				border: 0.6rem solid white
+				box-shadow: 0 0 0 0.3rem $brand, rgba(0, 0, 0, 0.16) 0 0.8rem 2rem
+
+@media (max-width: 768px)
+	.testimonials-container-new
+		&.photo-style-circle, &.photo-style-arch
+			.image-container a
+				width: 60%
+
+		&.photo-style-offset, &.photo-style-corners
+			.image-container a
+				width: 75%

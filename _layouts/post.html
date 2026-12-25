@@ -11,37 +11,21 @@
 
 			<main>
 				<div class="row post-container">
-
-					<h1 class="post-title" itemprop="name headline">{{page.title}}</h1>
-
-					{% if page.subtitle != null %}
-						<h2 class="post-subtitle" itemprop="description subheadline">{{page.subtitle}}</h2>	
-					{% elsif page.subtitle == null and page.excerpt != null %}
-						<h2 class="post-subtitle" itemprop="description subheadline">{{page.excerpt}}</h2>
-					{% endif %}
-
-					{% if page.subtitle == null and page.excerpt == null %}
-						<h2 class="post-subtitle" itemprop="description subheadline">{{page.pullquote}}</h2>
-					{% endif %}		
-
-					<article class="post" itemscope itemtype="http://schema.org/BlogPosting">
-						<div class="twelve columns post-content" itemprop="articleBody">
-							{% if page.youtube_code != null %}
-								{% include youtube.html %}
-							{% endif %}	
-
+					<article class="post">
+						<h1 class="post-title">{{page.title}}</h1>
+						<h2 class="post-subtitle">{{page.subtitle}}</h2>
+						{% include post-dates.html %}
+						<div class="twelve columns post-content">
 							{{ content }}
 
-							{% if page.CTA_button_title != null %}
-								<div class="cta-button" style="text-align: center">
-									<a href="{{ page.CTA_button_link }}" target="_blank" rel="noreferrer noopener">
-										<button>{{ page.CTA_button_title }}</button>
-									</a>
-								</div>
-							{% endif%}
-							
-							{% include cta-content-box.html %}
+							<!-- Check if post has Q&A -->
+							{% if page.post_faq_enabled %}
+								{% include faqs-post.html %}
+							{% endif %}
+
 							{% include more-posts.html %}
+
+							{% include learn-more-author.html %}
 						</div>
 					</article>
 				</div>

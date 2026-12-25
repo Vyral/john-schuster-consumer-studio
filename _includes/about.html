@@ -8,10 +8,19 @@
 
 	<div class="row">
 		<div class="col-lg-10 col-lg-offset-1 main-container">
-			<h4>{{site.data.settings.about.headline}}</h4>
-			<h5>{{site.data.settings.about.subheadline}}</h5>
+			<h2>{{site.data.settings.about.headline}}</h2>
+			<h3>{{site.data.settings.about.subheadline}}</h3>
 
-			{% if site.data.settings.about.video.enabled == true and site.data.settings.about.video.youtube_code != null %}
+			{%- comment -%} An uploaded video (about.video.path) plays here, with the section's image as its cover; else a YouTube link; else the image. {%- endcomment -%}
+			{%- assign about_video = site.data.settings.about.video.path | default: "" | strip -%}
+			{%- assign about_cover = site.data.settings.about.image.path | default: "" | strip -%}
+			{% if site.data.settings.about.video.enabled == true and about_video != "" %}
+			<div class="fluid-about-vid about-video-file">
+				<video controls playsinline preload="metadata" style="display: block; width: 100%; height: auto; background: #000;"{% if about_cover != "" %} poster="{% if about_cover contains '://' %}{{ about_cover }}{% else %}{{ site.baseurl }}{{ about_cover }}{% endif %}"{% endif %}
+					src="{% if about_video contains '://' %}{{ about_video }}{% else %}{{ site.baseurl }}{{ about_video }}{% endif %}"></video>
+			</div>
+
+			{% elsif site.data.settings.about.video.enabled == true and site.data.settings.about.video.youtube_code != null %}
 			<div class="fluid-about-vid">
 				<div class="youtube-player" data-id="{{site.data.settings.about.video.youtube_code | remove: 'https://youtu.be/' | remove: 'https://www.youtube.com/watch?v='}}"></div>
 			</div>
