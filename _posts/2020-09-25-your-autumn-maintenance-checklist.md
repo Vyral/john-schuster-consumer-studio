@@ -15,7 +15,7 @@ enclosure_type: video/mp4
 enclosure_time:
 use_youtube_image: true
 youtube_alternate_image:
-youtube_code: /Hrp9ZY_DQWA
+youtube_code: Hrp9ZY_DQWA
 ---
 
 {% include author-box.html %}
