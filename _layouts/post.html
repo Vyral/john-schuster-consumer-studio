@@ -16,6 +16,17 @@
 						<h2 class="post-subtitle">{{page.subtitle}}</h2>
 						{% include post-dates.html %}
 						<div class="twelve columns post-content">
+							{% comment %}
+							  The post's own YouTube video, for posts that have a YouTube link but no video in their text
+							  (older posts: the old design added it here). A post with a video in its text is left as it is.
+							{% endcomment %}
+							{%- assign own_video = page.youtube_code | default: "" | strip -%}
+							{%- if own_video != "" -%}
+								{%- unless content contains 'youtube-container' or content contains '<iframe' or content contains '<video' or content contains 'youtube-player' -%}
+									{% include youtube.html %}
+								{%- endunless -%}
+							{%- endif -%}
+
 							{{ content }}
 
 							<!-- Check if post has Q&A -->
